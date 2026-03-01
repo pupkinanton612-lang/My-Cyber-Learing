@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Мой Секретный Сайт</title></head>
+<body>
+    <h1>Привет, это обычная страница</h1>
+    <p>Статус: <b id="status">Обычный пользователь</b></p>
+    
+    <button id="admin_panel" style="display: none; background: red; color: white;">
+        КНОПКА ВЗЛОМА ПЕНТАГОНА
+    </button>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('role') === 'admin') {
+            document.getElementById('admin_panel').style.display = 'block';
+            document.getElementById('status').innerText = 'АДМИНИСТРАТОР';
+            document.querySelector('h1').innerText = 'ДОБРО ПОЖАЛОВАТЬ, ШЕФ!';
+        }
+    </script>
+</body>
+</html>
